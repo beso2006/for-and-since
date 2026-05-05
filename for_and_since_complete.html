@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرح مفصل: For and Since</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Comic Sans MS', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #ff6b9d 75%, #c44569 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #ffffff;
+            line-height: 1.9;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .header {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FEC860 50%, #30B0C0 100%);
+            padding: 50px 30px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+            transform: perspective(1000px) rotateX(5deg);
+        }
+
+        .header::before {
+            content: '⏰ ⏳ ⏱️';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5em;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0px); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 4em;
+            font-weight: 900;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #ffffff;
+            font-size: 1.5em;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .section h2 {
+            color: #FF6B9D;
+            font-size: 2.6em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #FEC860;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section h2::before {
+            font-size: 1.3em;
+            display: inline-block;
+        }
+
+        .section h3 {
+            color: #FEC860;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 18px;
+            padding-left: 25px;
+            border-left: 6px solid #FF6B9D;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-text {
+            font-size: 1.15em;
+            line-height: 2;
+            color: #ffffff;
+            margin-bottom: 22px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        /* ===== EXAMPLES ===== */
+        .example-box {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(254, 200, 96, 0.2));
+            border-left: 6px solid #FEC860;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 22px 0;
+            font-size: 1.1em;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .example-box::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.8em;
+            opacity: 0.5;
+        }
+
+        .example-box .en {
+            color: #FEC860;
+            font-weight: 700;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .example-box .ar {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* ===== RULE BOXES ===== */
+        .rule-box {
+            background: linear-gradient(135deg, rgba(48, 176, 192, 0.3), rgba(255, 107, 157, 0.2));
+            border: 3px solid #30B0C0;
+            padding: 28px;
+            margin: 25px 0;
+            border-radius: 15px;
+            border-left: 6px solid #FEC860;
+            box-shadow: 0 6px 25px rgba(48, 176, 192, 0.2);
+        }
+
+        .rule-box strong {
+            color: #FEC860;
+            font-size: 1.2em;
+        }
+
+        /* ===== COMPARISON CARDS ===== */
+        .comparison-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 18px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: #FEC860;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
+            border-radius: 50%;
+            animation: bubble 4s ease-in-out infinite;
+        }
+
+        @keyframes bubble {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, -20px) scale(1.2); }
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .card h4 {
+            color: #FEC860;
+            font-size: 1.9em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            color: #ffffff;
+            font-size: 1.1em;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 15px;
+        }
+
+        .card-highlight {
+            background: rgba(254, 200, 96, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #FEC860, #FF6B9D);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-right: auto;
+            text-align: right;
+            padding-right: 30px;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            text-align: left;
+            padding-left: 30px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #FEC860;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            top: 0;
+        }
+
+        /* ===== MIND MAP ===== */
+        .mind-map {
+            background: rgba(255, 255, 255, 0.08);
+            border: 3px solid #30B0C0;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .mind-map-item {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+            padding: 18px;
+            background: linear-gradient(90deg, rgba(254, 200, 96, 0.15), rgba(255, 107, 157, 0.1));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-right: 5px solid #FEC860;
+        }
+
+        .mind-map-item:hover {
+            background: linear-gradient(90deg, rgba(254, 200, 96, 0.25), rgba(255, 107, 157, 0.2));
+            transform: translateX(-10px);
+            border-right-color: #FF6B9D;
+        }
+
+        .mind-map-icon {
+            color: #FEC860;
+            font-size: 2.2em;
+            margin-left: 15px;
+            min-width: 60px;
+            text-align: center;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .mind-map-text {
+            flex: 1;
+        }
+
+        .mind-map-text strong {
+            color: #FEC860;
+            font-size: 1.15em;
+        }
+
+        /* ===== TIPS BOX ===== */
+        .tips-box {
+            background: rgba(48, 176, 192, 0.2);
+            border-left: 6px solid #30B0C0;
+            padding: 22px;
+            margin: 22px 0;
+            border-radius: 12px;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(48, 176, 192, 0.15);
+        }
+
+        .tips-box strong {
+            color: #FEC860;
+            font-size: 1.15em;
+        }
+
+        /* ===== COMMON MISTAKES ===== */
+        .mistake-box {
+            background: rgba(255, 107, 157, 0.2);
+            border-left: 6px solid #FF6B9D;
+            padding: 22px;
+            margin: 22px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.15);
+        }
+
+        .mistake-box strong {
+            color: #FEC860;
+        }
+
+        .mistake-box .wrong {
+            color: #FFB3D9;
+            text-decoration: line-through;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+
+        .mistake-box .correct {
+            color: #90EE90;
+            font-weight: bold;
+        }
+
+        /* ===== QUIZ SECTION ===== */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.12);
+            border: 4px solid rgba(254, 200, 96, 0.5);
+            border-radius: 22px;
+            padding: 50px;
+            margin: 50px 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-header h2 {
+            color: #FEC860;
+            font-size: 3em;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-header p {
+            color: #FF6B9D;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .question {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 3px solid rgba(254, 200, 96, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .question:hover {
+            box-shadow: 0 12px 35px rgba(254, 200, 96, 0.3);
+            transform: translateY(-3px);
+            border-color: #FEC860;
+        }
+
+        .question-number {
+            color: #FEC860;
+            font-weight: 900;
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question-text {
+            color: #ffffff;
+            font-size: 1.15em;
+            margin-bottom: 24px;
+            line-height: 1.9;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 16px;
+            border-radius: 10px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background: rgba(48, 176, 192, 0.15);
+            border: 2px solid rgba(48, 176, 192, 0.4);
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: right;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+
+        .option:hover {
+            background: rgba(48, 176, 192, 0.35);
+            border-color: #30B0C0;
+            transform: scale(1.02);
+        }
+
+        .option.correct {
+            background: rgba(144, 238, 144, 0.3);
+            border-color: #90EE90;
+            color: #90EE90;
+        }
+
+        .answer-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(254, 200, 96, 0.3);
+        }
+
+        .answer-label {
+            color: #FEC860;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+
+        .answer-text {
+            color: #90EE90;
+            margin-bottom: 12px;
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+
+        .answer-explanation {
+            color: #B3E5FC;
+            font-size: 1em;
+            margin-top: 12px;
+            padding: 14px;
+            background: rgba(48, 176, 192, 0.2);
+            border-right: 4px solid #30B0C0;
+            border-radius: 8px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #FEC860;
+            margin-top: 50px;
+            border-top: 3px solid rgba(254, 200, 96, 0.5);
+            font-size: 1.2em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section h2 {
+                font-size: 1.8em;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-right: 0 !important;
+                padding-left: 50px !important;
+                text-align: right !important;
+                margin-right: 0 !important;
+                margin-left: 0 !important;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 107, 157, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FEC860, #FF6B9D);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #FF6B9D, #FEC860);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <h1>⏰ FOR and SINCE ⏱️</h1>
+            <p>🎯 شرح مفصل للفرق بين For و Since مع Present Perfect</p>
+        </div>
+
+        <!-- ===== SECTION 1: INTRODUCTION ===== -->
+        <div class="section">
+            <h2>🎪 ما الفرق بين For و Since؟</h2>
+            
+            <div class="content-text">
+                <strong>FOR و SINCE</strong> كلاهما يُستخدم مع Present Perfect للحديث عن المدة الزمنية، لكن هناك فرق أساسي جداً بينهما!
+            </div>
+
+            <div class="rule-box">
+                <strong>⏰ القاعدة الذهبية الأولى:</strong><br>
+                📊 <strong>FOR</strong> = تستخدم مع مدة زمنية (كم الوقت)؟<br>
+                مثل: دقائق، ساعات، أيام، شهور، سنوات<br>
+                🔄 مثال: I have waited <strong>FOR two hours</strong>
+            </div>
+
+            <div class="rule-box">
+                <strong>⏰ القاعدة الذهبية الثانية:</strong><br>
+                📍 <strong>SINCE</strong> = تستخدم مع نقطة البداية (متى بدأ)؟<br>
+                مثل: الوقت، التاريخ، السنة، اليوم<br>
+                🔄 مثال: I have waited <strong>SINCE 8 o'clock</strong>
+            </div>
+
+            <h3>🎯 الفرق بسيط جداً:</h3>
+
+            <div class="comparison-cards">
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h4>FOR (لمدة)</h4>
+                    <p>تستخدم عندما تتحدث عن <strong>المدة الزمنية</strong> - كم استغرق الوقت؟</p>
+                    <div class="card-highlight">
+                        ✅ I have studied FOR 3 hours<br>
+                        ✅ She has lived here FOR 5 years<br>
+                        ✅ We have waited FOR 30 minutes
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📍</div>
+                    <h4>SINCE (منذ)</h4>
+                    <p>تستخدم عندما تتحدث عن <strong>نقطة البداية</strong> - متى بدأ؟</p>
+                    <div class="card-highlight">
+                        ✅ I have studied SINCE 3 PM<br>
+                        ✅ She has lived here SINCE 2015<br>
+                        ✅ We have waited SINCE this morning
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 2: FOR DETAILED ===== -->
+        <div class="section">
+            <h2>📊 FOR - شرح مفصل</h2>
+
+            <h3>🎓 متى نستخدم FOR؟</h3>
+            
+            <div class="content-text">
+                نستخدم <strong>FOR</strong> عندما لا نحتاج لحساب المدة الزمنية، لأنه موجود في الجملة مباشرة:
+            </div>
+
+            <div class="example-box">
+                <div class="en">I have lived here FOR two months</div>
+                <div class="ar">أنا أعيش هنا لمدة شهرين (لا تحتاج لحساب - الشهرين موجودين في الجملة)</div>
+            </div>
+
+            <div class="example-box">
+                <div class="en">I have been waiting FOR 3 hours</div>
+                <div class="ar">أنا أنتظر منذ 3 ساعات (المدة واضحة - 3 ساعات)</div>
+            </div>
+
+            <h3>📋 أمثلة على FOR مع مدد مختلفة:</h3>
+
+            <div class="mind-map">
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR + دقائق:</strong> I have waited FOR 10 minutes (انتظرت 10 دقائق)
+                    </div>
+                    <div class="mind-map-icon">⏱️</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR + ساعات:</strong> She has studied FOR 5 hours (درست 5 ساعات)
+                    </div>
+                    <div class="mind-map-icon">⏰</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR + أيام:</strong> They have worked FOR 7 days (عملوا 7 أيام)
+                    </div>
+                    <div class="mind-map-icon">📅</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR + شهور:</strong> We have lived here FOR 3 months (عشنا هنا 3 شهور)
+                    </div>
+                    <div class="mind-map-icon">📆</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR + سنوات:</strong> I have known him FOR 10 years (أعرفه منذ 10 سنوات)
+                    </div>
+                    <div class="mind-map-icon">📊</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR + a long time:</strong> I have lived here FOR a long time (عشت هنا وقتاً طويلاً)
+                    </div>
+                    <div class="mind-map-icon">🕰️</div>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <strong>💡 نصيحة ذهبية:</strong><br>
+                عندما ترى رقم + كلمة وقت (ساعة، يوم، شهر، سنة) استخدم FOR
+            </div>
+        </div>
+
+        <!-- ===== SECTION 3: SINCE DETAILED ===== -->
+        <div class="section">
+            <h2>📍 SINCE - شرح مفصل</h2>
+
+            <h3>🎓 متى نستخدم SINCE؟</h3>
+            
+            <div class="content-text">
+                نستخدم <strong>SINCE</strong> عندما نحتاج لحساب المدة الزمنية بأنفسنا، لأننا نملك فقط نقطة البداية:
+            </div>
+
+            <div class="example-box">
+                <div class="en">I have lived here SINCE 2015</div>
+                <div class="ar">أنا أعيش هنا منذ 2015 (الآن 2024 - عشت 9 سنوات! تحتاج لحساب)</div>
+            </div>
+
+            <div class="example-box">
+                <div class="en">I have been waiting SINCE 8 o'clock</div>
+                <div class="ar">أنا أنتظر منذ الساعة 8 (إذا كانت الساعة الآن 10، إذاً انتظرت ساعتين)</div>
+            </div>
+
+            <h3>📋 أمثلة على SINCE مع نقاط بداية مختلفة:</h3>
+
+            <div class="mind-map">
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE + وقت محدد:</strong> I have waited SINCE 10 AM (من الساعة 10 صباحاً)
+                    </div>
+                    <div class="mind-map-icon">🕙</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE + يوم:</strong> I haven't seen you SINCE Monday (من يوم الاثنين)
+                    </div>
+                    <div class="mind-map-icon">📆</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE + تاريخ كامل:</strong> She has lived here SINCE 2010 (من سنة 2010)
+                    </div>
+                    <div class="mind-map-icon">📌</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE + حدث:</strong> I have been nervous SINCE she arrived (منذ وصولها)
+                    </div>
+                    <div class="mind-map-icon">⚡</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE + yesterday:</strong> I haven't eaten SINCE yesterday (منذ أمس)
+                    </div>
+                    <div class="mind-map-icon">🌅</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE + last month:</strong> We have worked here SINCE last month (منذ الشهر الماضي)
+                    </div>
+                    <div class="mind-map-icon">📊</div>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <strong>💡 نصيحة ذهبية:</strong><br>
+                عندما ترى وقت محدد (ساعة، يوم، سنة بالكامل) استخدم SINCE
+            </div>
+        </div>
+
+        <!-- ===== SECTION 4: COMPARISON TABLE ===== -->
+        <div class="section">
+            <h2>📊 جدول مقارنة سريع</h2>
+
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0; background: rgba(255, 255, 255, 0.08);">
+                <thead>
+                    <tr style="background: linear-gradient(90deg, #FEC860, #FF6B9D);">
+                        <th style="padding: 15px; text-align: right; color: #fff; font-weight: 700;">الموقف</th>
+                        <th style="padding: 15px; text-align: right; color: #fff; font-weight: 700;">تستخدم</th>
+                        <th style="padding: 15px; text-align: right; color: #fff; font-weight: 700;">المثال</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
+                        <td style="padding: 12px; color: #fff;">المدة الزمنية (كم؟)</td>
+                        <td style="padding: 12px; color: #FEC860; font-weight: bold;">FOR</td>
+                        <td style="padding: 12px; color: #fff;">I waited FOR 2 hours</td>
+                    </tr>
+                    <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
+                        <td style="padding: 12px; color: #fff;">نقطة البداية (متى؟)</td>
+                        <td style="padding: 12px; color: #FEC860; font-weight: bold;">SINCE</td>
+                        <td style="padding: 12px; color: #fff;">I waited SINCE 2 PM</td>
+                    </tr>
+                    <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
+                        <td style="padding: 12px; color: #fff;">3 أيام، شهر، سنة</td>
+                        <td style="padding: 12px; color: #FEC860; font-weight: bold;">FOR</td>
+                        <td style="padding: 12px; color: #fff;">I lived here FOR 5 years</td>
+                    </tr>
+                    <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
+                        <td style="padding: 12px; color: #fff;">2015، أمس، الاثنين</td>
+                        <td style="padding: 12px; color: #FEC860; font-weight: bold;">SINCE</td>
+                        <td style="padding: 12px; color: #fff;">I lived here SINCE 2015</td>
+                    </tr>
+                    <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
+                        <td style="padding: 12px; color: #fff;">a long time (وقت طويل)</td>
+                        <td style="padding: 12px; color: #FEC860; font-weight: bold;">FOR</td>
+                        <td style="padding: 12px; color: #fff;">I waited FOR a long time</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; color: #fff;">when she arrived (حدث)</td>
+                        <td style="padding: 12px; color: #FEC860; font-weight: bold;">SINCE</td>
+                        <td style="padding: 12px; color: #fff;">I waited SINCE she came</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== SECTION 5: TIMELINE VISUALIZATION ===== -->
+        <div class="section">
+            <h2>⏳ خط زمني توضيحي</h2>
+
+            <h3>📍 SINCE - نقطة البداية:</h3>
+            <div style="text-align: center; margin: 30px 0;">
+                <div style="background: linear-gradient(90deg, #FF6B9D, transparent); padding: 30px; border-radius: 10px; margin: 20px 0;">
+                    <div style="text-align: right; color: #FEC860; font-weight: bold; font-size: 1.2em;">
+                        ⬅️ من 2015 إلى الآن = 9 سنوات
+                    </div>
+                    <div style="margin-top: 10px; color: #fff;">
+                        I have lived here SINCE 2015
+                    </div>
+                </div>
+                <div style="color: #fff; font-size: 1.1em;">
+                    <strong>2015</strong> ← (نقطة البداية = SINCE)
+                </div>
+            </div>
+
+            <h3>📊 FOR - المدة الكاملة:</h3>
+            <div style="text-align: center; margin: 30px 0;">
+                <div style="background: linear-gradient(90deg, #FEC860, transparent); padding: 30px; border-radius: 10px; margin: 20px 0;">
+                    <div style="text-align: right; color: #FF6B9D; font-weight: bold; font-size: 1.2em;">
+                        ← 9 سنوات ⏱️ →
+                    </div>
+                    <div style="margin-top: 10px; color: #fff;">
+                        I have lived here FOR 9 years
+                    </div>
+                </div>
+                <div style="color: #fff; font-size: 1.1em;">
+                    <strong>المدة كاملة = FOR</strong> (9 سنوات)
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 6: COMMON MISTAKES ===== -->
+        <div class="section">
+            <h2>⚠️ الأخطاء الشائعة</h2>
+
+            <h3>❌ خطأ #1: الخلط بين FOR و SINCE</h3>
+            <div class="mistake-box">
+                <span class="wrong">❌ I have lived here SINCE 5 years</span>
+                <span class="correct">✅ I have lived here FOR 5 years</span><br>
+                <strong>الشرح:</strong> "5 years" هي مدة زمنية فنستخدم FOR، لا SINCE
+            </div>
+
+            <h3>❌ خطأ #2: استخدام FOR مع وقت محدد</h3>
+            <div class="mistake-box">
+                <span class="wrong">❌ I have studied FOR 3 PM</span>
+                <span class="correct">✅ I have studied SINCE 3 PM</span><br>
+                <strong>الشرح:</strong> "3 PM" هو وقت محدد فنستخدم SINCE، لا FOR
+            </div>
+
+            <h3>❌ خطأ #3: نسيان "ago" مع استخدام FOR غير صحيح</h3>
+            <div class="mistake-box">
+                <span class="wrong">❌ I studied FOR three hours ago</span>
+                <span class="correct">✅ I studied FOR three hours (في الماضي)</span><br>
+                <strong>الشرح:</strong> لا نستخدم "ago" مع Present Perfect، استخدم "ago" مع Past Simple فقط
+            </div>
+
+            <h3>❌ خطأ #4: استخدام SINCE مع "last"</h3>
+            <div class="mistake-box">
+                <span class="wrong">❌ I have worked here SINCE 3 months (خطأ جزئي)</span>
+                <span class="correct">✅ I have worked here FOR 3 months</span><br>
+                <strong>الشرح:</strong> "3 months" هي مدة فنستخدم FOR
+            </div>
+
+            <h3>❌ خطأ #5: الخلط بين "last" و "since"</h3>
+            <div class="mistake-box">
+                <span class="wrong">❌ I have worked here FOR last year</span>
+                <span class="correct">✅ I have worked here SINCE last year</span><br>
+                <strong>الشرح:</strong> "last year" نقطة بداية فنستخدم SINCE
+            </div>
+        </div>
+
+        <!-- ===== SECTION 7: PRACTICAL RULES ===== -->
+        <div class="section">
+            <h2>🎯 قواعد عملية سريعة</h2>
+
+            <div class="mind-map">
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR = مدة (كم؟)</strong><br>
+                        ✅ 2 hours, 3 days, 5 months, 10 years
+                    </div>
+                    <div class="mind-map-icon">⏳</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE = بداية (متى؟)</strong><br>
+                        ✅ 2 PM, Monday, 2015, yesterday
+                    </div>
+                    <div class="mind-map-icon">📍</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR = لا تحسب</strong><br>
+                        المدة موجودة في الجملة مباشرة
+                    </div>
+                    <div class="mind-map-icon">✨</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE = احسب</strong><br>
+                        نقطة بداية فقط وتحسب الباقي
+                    </div>
+                    <div class="mind-map-icon">🧮</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>FOR + رقم + كلمة وقت</strong><br>
+                        FOR 3 hours, FOR 5 days, FOR 2 years
+                    </div>
+                    <div class="mind-map-icon">📊</div>
+                </div>
+
+                <div class="mind-map-item">
+                    <div class="mind-map-text">
+                        <strong>SINCE + وقت أو تاريخ محدد</strong><br>
+                        SINCE 3 PM, SINCE 2020, SINCE Monday
+                    </div>
+                    <div class="mind-map-icon">📌</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== QUIZ SECTION ===== -->
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2>🎮 اختبر نفسك! 🎯</h2>
+                <p>30 سؤال اختيار من متعدد - اختر FOR أو SINCE</p>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="question">
+                <div class="question-number">1️⃣ السؤال الأول</div>
+                <div class="question-text">I have been living in New York ........... 1 year</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: I have been living in New York FOR 1 year</div>
+                    <div class="answer-explanation">شرح: "1 year" هي مدة زمنية محددة، فنستخدم FOR لأننا لا نحتاج للحساب</div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <div class="question-number">2️⃣ السؤال الثاني</div>
+                <div class="question-text">I haven't seen you ........... a week</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: I haven't seen you FOR a week</div>
+                    <div class="answer-explanation">شرح: "a week" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question">
+                <div class="question-number">3️⃣ السؤال الثالث</div>
+                <div class="question-text">I have been waiting ........... 12:30</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: I have been waiting SINCE 12:30</div>
+                    <div class="answer-explanation">شرح: "12:30" هو وقت محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question">
+                <div class="question-number">4️⃣ السؤال الرابع</div>
+                <div class="question-text">I've lived here ........... 5 years</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: I've lived here FOR 5 years</div>
+                    <div class="answer-explanation">شرح: "5 years" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question">
+                <div class="question-number">5️⃣ السؤال الخامس</div>
+                <div class="question-text">I've lived here ........... 2003</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: I've lived here SINCE 2003</div>
+                    <div class="answer-explanation">شرح: "2003" هو سنة محددة (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question">
+                <div class="question-number">6️⃣ السؤال السادس</div>
+                <div class="question-text">........... she came here I've been very nervous</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: Since she came here I've been very nervous</div>
+                    <div class="answer-explanation">شرح: "she came here" حدث (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question">
+                <div class="question-number">7️⃣ السؤال السابع</div>
+                <div class="question-text">She has been married ........... ten years</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been married FOR ten years</div>
+                    <div class="answer-explanation">شرح: "ten years" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question">
+                <div class="question-number">8️⃣ السؤال الثامن</div>
+                <div class="question-text">She has been a doctor ........... 1998</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been a doctor SINCE 1998</div>
+                    <div class="answer-explanation">شرح: "1998" هو سنة محددة (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question">
+                <div class="question-number">9️⃣ السؤال التاسع</div>
+                <div class="question-text">I have been living in Valencia ........... last june</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: I have been living in Valencia SINCE last june</div>
+                    <div class="answer-explanation">شرح: "last june" هو وقت محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="question">
+                <div class="question-number">🔟 السؤال العاشر</div>
+                <div class="question-text">I haven't seen you ........... last week</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: I haven't seen you SINCE last week</div>
+                    <div class="answer-explanation">شرح: "last week" هو وقت محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 11 -->
+            <div class="question">
+                <div class="question-number">1️⃣1️⃣ السؤال الحادي عشر</div>
+                <div class="question-text">Yesterday I studied ........... three hours</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: Yesterday I studied FOR three hours</div>
+                    <div class="answer-explanation">شرح: "three hours" هي مدة زمنية، فنستخدم FOR (لاحظ: مع Past Simple لأن "yesterday" محدد)</div>
+                </div>
+            </div>
+
+            <!-- Question 12 -->
+            <div class="question">
+                <div class="question-number">1️⃣2️⃣ السؤال الثاني عشر</div>
+                <div class="question-text">She has been studying English ........... two months</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been studying English FOR two months</div>
+                    <div class="answer-explanation">شرح: "two months" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 13 -->
+            <div class="question">
+                <div class="question-number">1️⃣3️⃣ السؤال الثالث عشر</div>
+                <div class="question-text">She has been studying English ........... last January</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been studying English SINCE last January</div>
+                    <div class="answer-explanation">شرح: "last January" هو شهر محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 14 -->
+            <div class="question">
+                <div class="question-number">1️⃣4️⃣ السؤال الرابع عشر</div>
+                <div class="question-text">She has been studying English ........... 12:00</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been studying English SINCE 12:00</div>
+                    <div class="answer-explanation">شرح: "12:00" هو وقت محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 15 -->
+            <div class="question">
+                <div class="question-number">1️⃣5️⃣ السؤال الخامس عشر</div>
+                <div class="question-text">She has been studying English ........... your birthday</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been studying English SINCE your birthday</div>
+                    <div class="answer-explanation">شرح: "your birthday" هو حدث محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 16 -->
+            <div class="question">
+                <div class="question-number">1️⃣6️⃣ السؤال السادس عشر</div>
+                <div class="question-text">She has been studying English ........... two hours</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been studying English FOR two hours</div>
+                    <div class="answer-explanation">شرح: "two hours" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 17 -->
+            <div class="question">
+                <div class="question-number">1️⃣7️⃣ السؤال السابع عشر</div>
+                <div class="question-text">She has been studying English ........... six minutes</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been studying English FOR six minutes</div>
+                    <div class="answer-explanation">شرح: "six minutes" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 18 -->
+            <div class="question">
+                <div class="question-number">1️⃣8️⃣ السؤال الثامن عشر</div>
+                <div class="question-text">She has been studying English ........... a long time</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been studying English FOR a long time</div>
+                    <div class="answer-explanation">شرح: "a long time" هي مدة زمنية (وإن كانت غير محددة بدقة)، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 19 -->
+            <div class="question">
+                <div class="question-number">1️⃣9️⃣ السؤال التاسع عشر</div>
+                <div class="question-text">I've been working here ........... the last two years</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: I've been working here FOR the last two years</div>
+                    <div class="answer-explanation">شرح: "the last two years" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 20 -->
+            <div class="question">
+                <div class="question-number">2️⃣0️⃣ السؤال العشرون</div>
+                <div class="question-text">I have loved you ........... the first time I saw you</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: I have loved you SINCE the first time I saw you</div>
+                    <div class="answer-explanation">شرح: "the first time I saw you" حدث محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 21 -->
+            <div class="question">
+                <div class="question-number">2️⃣1️⃣ السؤال الحادي والعشرون</div>
+                <div class="question-text">Have you been waiting ........... 3 hours?</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: Have you been waiting FOR 3 hours?</div>
+                    <div class="answer-explanation">شرح: "3 hours" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 22 -->
+            <div class="question">
+                <div class="question-number">2️⃣2️⃣ السؤال الثاني والعشرون</div>
+                <div class="question-text">They have been friends ........... childhood</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: They have been friends SINCE childhood</div>
+                    <div class="answer-explanation">شرح: "childhood" هو حدث محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 23 -->
+            <div class="question">
+                <div class="question-number">2️⃣3️⃣ السؤال الثالث والعشرون</div>
+                <div class="question-text">She hasn't eaten ........... 24 hours</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: She hasn't eaten FOR 24 hours</div>
+                    <div class="answer-explanation">شرح: "24 hours" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 24 -->
+            <div class="question">
+                <div class="question-number">2️⃣4️⃣ السؤال الرابع والعشرون</div>
+                <div class="question-text">We have lived here ........... we got married</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: We have lived here SINCE we got married</div>
+                    <div class="answer-explanation">شرح: "we got married" حدث محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 25 -->
+            <div class="question">
+                <div class="question-number">2️⃣5️⃣ السؤال الخامس والعشرون</div>
+                <div class="question-text">I have known him ........... many years</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: I have known him FOR many years</div>
+                    <div class="answer-explanation">شرح: "many years" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 26 -->
+            <div class="question">
+                <div class="question-number">2️⃣6️⃣ السؤال السادس والعشرون</div>
+                <div class="question-text">I haven't talked to her ........... this morning</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: I haven't talked to her SINCE this morning</div>
+                    <div class="answer-explanation">شرح: "this morning" هو وقت محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 27 -->
+            <div class="question">
+                <div class="question-number">2️⃣7️⃣ السؤال السابع والعشرون</div>
+                <div class="question-text">They have been working ........... weeks</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: They have been working FOR weeks</div>
+                    <div class="answer-explanation">شرح: "weeks" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 28 -->
+            <div class="question">
+                <div class="question-number">2️⃣8️⃣ السؤال الثامن والعشرون</div>
+                <div class="question-text">He has lived in that house ........... 1990</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: He has lived in that house SINCE 1990</div>
+                    <div class="answer-explanation">شرح: "1990" هو سنة محددة (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+
+            <!-- Question 29 -->
+            <div class="question">
+                <div class="question-number">2️⃣9️⃣ السؤال التاسع والعشرون</div>
+                <div class="question-text">I have been learning English ........... several months</div>
+                <div class="options">
+                    <div class="option">A) for ✓</div>
+                    <div class="option">B) since</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) ago</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: A) for</div>
+                    <div class="answer-text">الجملة الصحيحة: I have been learning English FOR several months</div>
+                    <div class="answer-explanation">شرح: "several months" هي مدة زمنية، فنستخدم FOR</div>
+                </div>
+            </div>
+
+            <!-- Question 30 -->
+            <div class="question">
+                <div class="question-number">3️⃣0️⃣ السؤال الثلاثون - الأخير</div>
+                <div class="question-text">She has been working at this company ........... she graduated</div>
+                <div class="options">
+                    <div class="option">A) for</div>
+                    <div class="option">B) since ✓</div>
+                    <div class="option">C) during</div>
+                    <div class="option">D) while</div>
+                </div>
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة: B) since</div>
+                    <div class="answer-text">الجملة الصحيحة: She has been working at this company SINCE she graduated</div>
+                    <div class="answer-explanation">شرح: "she graduated" حدث محدد (نقطة بداية)، فنستخدم SINCE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            <h2>🎉 مبروك! انتهيت من الاختبار 🎮</h2>
+            <p>تذكر دائماً: FOR = مدة (كم؟) | SINCE = بداية (متى؟) 🎯</p>
+            <p style="margin-top: 20px; font-size: 1em; color: #B3E5FC;">
+                تم إنشاء هذا الشرح بعناية فائقة ومع أيموجيز وألوان ممتعة لمساعدتك في إتقان الفرق بين For و Since بشكل عملي وممتع! 🚀✨
+            </p>
+        </div>
+    </div>
+</body>
+</html>
